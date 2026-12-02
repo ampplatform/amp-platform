@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add New Clip</h2>
+<form method="POST" enctype="multipart/form-data">
+    <label>Title</label>
+    <input type="text" name="title" required>
+    
+    <label>Description</label>
+    <textarea name="description" rows="3"></textarea>
+    
+    <label>Talking Points</label>
+    <textarea name="talking_points" rows="4" placeholder="Key points creators should hit..."></textarea>
+    
+    <label>Tracking Link</label>
+    <input type="url" name="tracking_link" placeholder="https://...">
+    
+    <label>Pay Rate (shown to creators)</label>
+    <input type="text" name="pay_rate" placeholder="e.g. $150 flat or $0.005/view">
+    
+    <label>Deadline</label>
+    <input type="text" name="deadline" placeholder="e.g. Dec 15 or ASAP">
+    
+    <label>Video File</label>
+    <input type="file" name="video" accept="video/*">
+    
+    <button type="submit" class="btn" style="margin-top: 15px;">Add Clip</button>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
